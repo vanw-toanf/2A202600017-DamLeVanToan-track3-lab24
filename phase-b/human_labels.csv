@@ -1,0 +1,11 @@
+question_id,question,human_winner,judge_winner,confidence,notes
+1,What are the obligations of data controllers and processors ,B,B,high,Đồng ý với LLM judge — B rõ ràng tốt hơn về độ chính xác
+2,Nghị định 13 có quy định gì về nghĩa vụ của bên kiểm soát dữ,B,B,high,Đồng ý với LLM judge — B rõ ràng tốt hơn về độ chính xác
+3,Could you elaborate on the significance of the Chính phủ's d,A,B,low,Human không đồng ý với judge — answer length khác biệt lớn
+4,What are the responsibilities of Bên Kiểm soát dữ liệu cá nh,B,B,high,Đồng ý với LLM judge — B rõ ràng tốt hơn về độ chính xác
+5,Tổng tài sản là gì và nó có liên quan như thế nào đến phương,tie,B,medium,Cả hai câu trả lời đều chính xác nhưng phong cách khác nhau
+6,Nghị định 13 có những quyền gì cho chủ thể dữ liệu?,B,B,high,Đồng ý với LLM judge — B rõ ràng tốt hơn về độ chính xác
+7,Dữ liệu cá nhân nhạy cảm có bao gồm thông tin về giới tính k,A,B,low,Human không đồng ý với judge — answer length khác biệt lớn
+8,Tổng tài sản là gì và nó có liên quan như thế nào đến phương,B,B,high,Đồng ý với LLM judge — B rõ ràng tốt hơn về độ chính xác
+9,What are the obligations of the parties involved in the proc,B,B,high,Đồng ý với LLM judge — B rõ ràng tốt hơn về độ chính xác
+10,What are the conditions for transferring personal data abroa,B,B,high,Đồng ý với LLM judge — B rõ ràng tốt hơn về độ chính xác

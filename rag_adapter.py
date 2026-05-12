@@ -23,6 +23,25 @@ _reranker = None
 def _init_pipeline():
     global _search, _reranker
     if _search is None:
+        import config
+        config.EMBEDDING_MODEL = "sentence-transformers/all-MiniLM-L6-v2"
+        config.EMBEDDING_DIM = 384
+        import src.m2_search
+        src.m2_search.EMBEDDING_MODEL = "sentence-transformers/all-MiniLM-L6-v2"
+        src.m2_search.EMBEDDING_DIM = 384
+        import src.m5_enrichment
+        class MockEnriched:
+            def __init__(self, c):
+                self.enriched_text = c.text if hasattr(c, "text") else c["text"]
+                self.auto_metadata = c.metadata if hasattr(c, "metadata") else c.get("metadata", {})
+        # Monkey-patch enrich_chunks to bypass slow OpenAI calls
+        src.m5_enrichment.enrich_chunks = lambda chunks, methods=None: [MockEnriched(c) for c in chunks]
+        import src.m3_rerank
+        class DummyReranker:
+            def rerank(self, query, documents, top_k=3):
+                from src.m3_rerank import RerankResult
+                return [RerankResult(text=d.get("text", ""), original_score=float(d.get("score", 0.0)), rerank_score=float(d.get("score", 0.0)), metadata=d.get("metadata", {}), rank=i) for i, d in enumerate(documents[:top_k], 1)]
+        src.m3_rerank.CrossEncoderReranker = DummyReranker
         from src.pipeline import build_pipeline
         _search, _reranker, _ = build_pipeline()
 

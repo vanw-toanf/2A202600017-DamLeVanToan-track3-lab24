@@ -21,7 +21,7 @@ load_dotenv()
 
 import pandas as pd
 from langchain_openai import ChatOpenAI
-from langchain.prompts import PromptTemplate
+from langchain_core.prompts import PromptTemplate
 
 TESTSET_CSV = os.path.join(os.path.dirname(__file__), "..", "phase-a", "testset_v1.csv")
 RESULTS_CSV_A = os.path.join(os.path.dirname(__file__), "..", "phase-a", "ragas_results.csv")

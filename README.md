@@ -75,25 +75,24 @@ python scripts/run_eval.py --threshold faithfulness=0.75 --skip-eval
 ## Run All Phases
 
 ```bash
-# Môi trường: /home/vantoan/anaconda3/envs/rag/bin/python
-PYTHON=/home/vantoan/anaconda3/envs/rag/bin/python
+PYTHON=link_toi_moi_truong_chay
 
 # Phase A
-$PYTHON phase-a/generate_testset.py    # ~5-10 phút, tốn ~$0.30
-$PYTHON phase-a/run_ragas.py           # ~10-15 phút, tốn ~$0.50
-$PYTHON phase-a/failure_cluster.py     # < 1 phút
+$PYTHON phase-a/generate_testset.py  
+$PYTHON phase-a/run_ragas.py
+$PYTHON phase-a/failure_cluster.py
 
 # Phase B
-$PYTHON phase-b/pairwise_judge.py      # ~5 phút, tốn ~$0.15
-$PYTHON phase-b/absolute_scorer.py     # ~3 phút, tốn ~$0.10
-$PYTHON phase-b/kappa_analysis.py      # < 1 phút
-$PYTHON phase-b/bias_report.py         # < 1 phút
+$PYTHON phase-b/pairwise_judge.py    
+$PYTHON phase-b/absolute_scorer.py
+$PYTHON phase-b/kappa_analysis.py
+$PYTHON phase-b/bias_report.py
 
 # Phase C
-$PYTHON phase-c/input_guard.py         # < 1 phút
-$PYTHON phase-c/topic_adversarial.py   # ~2 phút
-$PYTHON phase-c/output_guard.py        # ~3 phút (Groq API)
-$PYTHON phase-c/full_pipeline.py       # ~30-60 phút (100 requests)
+$PYTHON phase-c/input_guard.py
+$PYTHON phase-c/topic_adversarial.py
+$PYTHON phase-c/output_guard.py
+$PYTHON phase-c/full_pipeline.py
 ```
 
 ## Lessons Learned

@@ -19,7 +19,7 @@ load_dotenv()
 
 import pandas as pd
 from langchain_openai import ChatOpenAI
-from langchain.prompts import PromptTemplate
+from langchain_core.prompts import PromptTemplate
 
 PAIRWISE_CSV = os.path.join(os.path.dirname(__file__), "pairwise_results.csv")
 RAGAS_CSV = os.path.join(os.path.dirname(__file__), "..", "phase-a", "ragas_results.csv")
